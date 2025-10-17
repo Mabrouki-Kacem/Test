@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New UsineKacemMabrouki{% endblock %}
+
+{% block body %}
+    <h1>Create new UsineKacemMabrouki</h1>
+
+    {{ include('usine_kacem_mabrouki/_form.html.twig') }}
+
+    <a href="{{ path('app_usine_kacem_mabrouki_index') }}">back to list</a>
+{% endblock %}

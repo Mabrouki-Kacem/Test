@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit UsineKacemMabrouki{% endblock %}
+
+{% block body %}
+    <h1>Edit UsineKacemMabrouki</h1>
+
+    {{ include('usine_kacem_mabrouki/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_usine_kacem_mabrouki_index') }}">back to list</a>
+
+    {{ include('usine_kacem_mabrouki/_delete_form.html.twig') }}
+{% endblock %}

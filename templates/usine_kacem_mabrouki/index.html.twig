@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}UsineKacemMabrouki index{% endblock %}
+
+{% block body %}
+    <h1>UsineKacemMabrouki index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Nbmateil</th>
+                <th>DateProduction</th>
+                <th>Status</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for usine_kacem_mabrouki in usine_kacem_mabroukis %}
+            <tr>
+                <td>{{ usine_kacem_mabrouki.id }}</td>
+                <td>{{ usine_kacem_mabrouki.name }}</td>
+                <td>{{ usine_kacem_mabrouki.nbmateil }}</td>
+                <td>{{ usine_kacem_mabrouki.dateProduction ? usine_kacem_mabrouki.dateProduction|date('Y-m-d') : '' }}</td>
+                <td>{{ usine_kacem_mabrouki.status ? 'Yes' : 'No' }}</td>
+                <td>
+                    <a href="{{ path('app_usine_kacem_mabrouki_show', {'id': usine_kacem_mabrouki.id}) }}">show</a>
+                    <a href="{{ path('app_usine_kacem_mabrouki_edit', {'id': usine_kacem_mabrouki.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_usine_kacem_mabrouki_new') }}">Create new</a>
+{% endblock %}
